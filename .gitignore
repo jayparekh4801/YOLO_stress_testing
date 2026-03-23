@@ -1,0 +1,17 @@
+.ipynb_checkpoints/
+__pycache__
+K-Fold
+K-fold.zip
+9010kfold/
+segment_anything/
+logs*
+9010kfold*
+*.log
+runs/
+models/
+*.pth
+*.pt
+*.pth.tar
+*.pt.tar
+*.pth.tar.gz
+*.pt.tar.gz

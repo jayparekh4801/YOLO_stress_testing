@@ -1,0 +1,250 @@
+{
+    "random_seed" : 1201,
+    "img_extension": [".bmp", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"],
+    "experiment_name": "9010kfold",
+    "adv_patch": {
+        "patch_config": {
+            "0": {
+                "configs": [
+                    "center"
+                ],
+                "scalings": [
+                    1.5
+                ],
+                "selection_rate": 1.0
+            },
+            "1": {
+                "configs": [
+                    "center"
+                ],
+                "scalings": [
+                    1.5
+                ],
+                "selection_rate": 1.0 
+            },
+            "2": {
+                "configs": [
+                    "center"
+                ],
+                "scalings": [
+                    1.5
+                ],
+                "selection_rate": 1.0
+            }
+        },
+        "ignore_classes": [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+        "patch_save_root": "adv_images",
+        "overlap_threshold": 0.6,
+        "patch_increment": 0.5,
+        "multithread": 16
+    },
+    "xai_class_map": {
+        "0": "Merchant",
+        "1": "Warship",
+        "2": "Other",
+        "3": "Merchant_containership",
+        "4": "Merchant_barge",
+        "5": "Merchant_watercraft",
+        "6": "Merchant_subclass_1",
+        "7": "Merchant_cargoship",
+        "8": "Merchant_cruise",
+        "9": "Merchant_unknown",
+        "10": "Warship_destroyer",
+        "11": "Warship_cruiser",
+        "12": "Warship_lcs",
+        "13": "Warship_lsd",
+        "14": "Warship_ac_lha",
+        "15": "Warship_ac_carrier",
+        "16": "Warship_frigate",
+        "17": "Warship_submarine",
+        "18": "Warship_Japanese",
+        "19": "Warship_unknown",
+        "20": "Other_yacht_motorboat",
+        "21": "container",
+        "22": "cargo",
+        "23": "crane",
+        "24": "merchant_helo",
+        "25": "merchant_control",
+        "26": "vertrep",
+        "27": "gun",
+        "28": "launcher",
+        "29": "Warship_control",
+        "30": "helopad",
+        "31": "lcs_nose",
+        "32": "lcs_control",
+        "33": "lha_control",
+        "34": "lha_helopad",
+        "35": "ac_launchpad",
+        "36": "ac_runway",
+        "37": "ac_control",
+        "38": "Merchant_vertrep",
+        "39": "ac_plane"
+    },
+    "nonxai_class_map": {
+        "0": "Merchant",
+        "1": "Warship",
+        "2": "Other",
+        "3": "Merchant_containership",
+        "4": "Merchant_barge",
+        "5": "Merchant_watercraft",
+        "6": "Merchant_subclass_1",
+        "7": "Merchant_cargoship",
+        "8": "Merchant_cruise",
+        "9": "Merchant_unknown",
+        "10": "Warship_destroyer",
+        "11": "Warship_cruiser",
+        "12": "Warship_lcs",
+        "13": "Warship_lsd",
+        "14": "Warship_ac_lha",
+        "15": "Warship_ac_carrier",
+        "16": "Warship_frigate",
+        "17": "Warship_submarine",
+        "18": "Warship_Japanese",
+        "19": "Warship_unknown",
+        "20": "Other_yacht_motorboat"
+    },
+    "postprocessing": {
+        "association_dict" : {
+            "0": [3, 4, 5, 6, 7, 8, 9],
+            "1": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+            "2": [20]
+        }, 
+        "main_class_parts_dict" :{
+            "7": [22],  
+            "12": [31, 32],  
+            "14": [33, 34]  
+        }
+    },
+    "model_details": {
+        "xai_conf_thresh": 0.25,
+        "non-xai_conf_thresh": 0.25,
+        "image_sz": 1280,
+        "batch_size": 4,
+        "XAI": [
+            {
+                "model_path": "K-Fold/K-Fold/Fold 0/XAI-model-fold-0.pt",
+                "label_file": "K-Fold/K-Fold/Fold 0/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 0/images"
+            },
+            {
+                "model_path": "K-Fold/K-Fold/Fold 1/XAI-model-fold-1.pt",
+                "label_file": "K-Fold/K-Fold/Fold 1/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 1/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 2/XAI-model-fold-2.pt",
+                "label_file": "K-Fold/K-Fold/Fold 2/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 2/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 3/XAI-model-fold-3.pt",
+                "label_file": "K-Fold/K-Fold/Fold 3/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 3/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 4/XAI-model-fold-4.pt",
+                "label_file": "K-Fold/K-Fold/Fold 4/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 4/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 5/XAI-model-fold-5.pt",
+                "label_file": "K-Fold/K-Fold/Fold 5/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 5/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 6/XAI-model-fold-6.pt",
+                "label_file": "K-Fold/K-Fold/Fold 6/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 6/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 7/XAI-model-fold-7.pt",
+                "label_file": "K-Fold/K-Fold/Fold 7/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 7/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 8/XAI-model-fold-8.pt",
+                "label_file": "K-Fold/K-Fold/Fold 8/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 8/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 9/XAI-model-fold-9.pt",
+                "label_file": "K-Fold/K-Fold/Fold 9/XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 9/images"
+            }
+        ],
+        "NONXAI": [
+            {
+                "model_path": "K-Fold/K-Fold/Fold 0/NonXAI-model-fold-0.pt",
+                "label_file": "K-Fold/K-Fold/Fold 0/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 0/images"
+            },
+            {
+                "model_path": "K-Fold/K-Fold/Fold 1/NonXAI-model-fold-1.pt",
+                "label_file": "K-Fold/K-Fold/Fold 1/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 1/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 2/NonXAI-model-fold-2.pt",
+                "label_file": "K-Fold/K-Fold/Fold 2/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 2/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 3/NonXAI-model-fold-3.pt",
+                "label_file": "K-Fold/K-Fold/Fold 3/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 3/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 4/NonXAI-model-fold-4.pt",
+                "label_file": "K-Fold/K-Fold/Fold 4/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 4/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 5/NonXAI-model-fold-5.pt",
+                "label_file": "K-Fold/K-Fold/Fold 5/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 5/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 6/NonXAI-model-fold-6.pt",
+                "label_file": "K-Fold/K-Fold/Fold 6/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 6/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 7/NonXAI-model-fold-7.pt",
+                "label_file": "K-Fold/K-Fold/Fold 7/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 7/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 8/NonXAI-model-fold-8.pt",
+                "label_file": "K-Fold/K-Fold/Fold 8/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 8/images"
+            },            {
+                "model_path": "K-Fold/K-Fold/Fold 9/NonXAI-model-fold-9.pt",
+                "label_file": "K-Fold/K-Fold/Fold 9/Non XAI ground truth",
+                "image_dir": "K-Fold/K-Fold/Fold 9/images"
+            }
+        ]
+    },
+    "metrics_evaluation": {
+        "color_config": {
+            "low": {
+                "lt": 0
+            },
+            "medium": {
+                "lt": 10,
+                "gt": 0
+            }
+        },
+        "classes_to_display": [
+            "Merchant",
+            "Warship",
+            "Other",
+            "Merchant_containership",
+            "Merchant_barge",
+            "Merchant_watercraft",
+            "Merchant_subclass_1",
+            "Merchant_cargoship",
+            "Merchant_cruise",
+            "Merchant_unknown",
+            "Warship_destroyer",
+            "Warship_cruiser",
+            "Warship_lcs",
+            "Warship_lsd",
+            "Warship_ac_lha",
+            "Warship_ac_carrier",
+            "Warship_frigate",
+            "Warship_submarine",
+            "Warship_Japanese",
+            "Warship_unknown",
+            "Other_yacht_motorboat"
+        ],
+        "stop_logic": {
+            "stop_threshold": 0.5,
+            "metric": "mAP50"
+        }
+    }
+}

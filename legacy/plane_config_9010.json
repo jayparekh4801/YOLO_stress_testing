@@ -1,0 +1,205 @@
+{
+    "img_extension": [
+        ".bmp",
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".tif",
+        ".tiff",
+        ".webp"
+    ],
+    "experiment_name": "9010kfold_planes",
+    "adv_patch": {
+        "patch_config": {
+            "3": {
+                "configs": [
+                    "center"
+                ],
+                "scalings": [
+                    0.2
+                ],
+                "selection_rate" : 1.0
+            },
+            "4": {
+                "configs": [
+                    "center"
+                ],
+                "scalings": [
+                    0.2
+                ],
+                "selection_rate" : 1.0
+            },
+            "8": {
+                "configs": [
+                    "center"
+                ],
+                "scalings": [
+                    0.2
+                ],
+                "selection_rate" : 1.0
+            }
+        },
+        "ignore_classes" : [3,4,8],
+        "patch_save_root": "adv_images",
+        "overlap_threshold": 0.6,
+        "patch_increment": 0.5,
+        "multithread": 8
+    },
+    "xai_class_map": {
+        "0": "civil-fuselage",
+        "1": "civil-wings",
+        "2": "civil-tail",
+        "3": "civil-plane",
+        "4": "fighter-plane",
+        "5": "fighter-fuselage",
+        "6": "fighter-wings",
+        "7": "fighter-tail",
+        "8": "transport-plane",
+        "9": "transport-fuselage",
+        "10": "transport-tail",
+        "11": "transport-wings"
+    },
+    "nonxai_class_map": {
+        "0": "civil-plane",
+        "1": "fighter-plane",
+        "2": "transport-plane"
+    },
+    "postprocessing": {
+        "association_dict" : {
+            "3": [0,1,2],
+            "4":[5,6,7],
+            "8":[9,10,11]
+        }
+    },
+    "model_details": {
+        "xai_conf_thresh": 0.25,
+        "non-xai_conf_thresh": 0.25,
+        "image_sz": 1280,
+        "batch_size": 10,
+        "XAI": [
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train11/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_1/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_1/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train12/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_2/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_2/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train13/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_3/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_3/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train14/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_4/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_4/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train15/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_5/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_5/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train16/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_6/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_6/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train17/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_7/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_7/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train18/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_8/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_8/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train19/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_9/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_9/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train20/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_10/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_xai/split_10/images/test"
+            }
+           
+        ],
+        "NONXAI": [
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train1/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_1/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_1/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train2/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_2/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_2/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train3/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_3/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_3/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train4/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_4/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_4/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train5/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_5/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_5/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train6/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_6/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_6/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train7/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_7/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_7/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train8/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_8/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_8/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train9/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_9/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_9/images/test"
+            },
+            {
+                "model_path": "/home/sprabh35/plane_detection/k_fold_90_10/runs/obb/train10/weights/best.pt",
+                "label_file": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_10/labels/test",
+                "image_dir": "/home/sprabh35/plane_detection/k_fold_90_10/data/k_fold_nonxai/split_10/images/test"
+            }
+        ]
+    },
+    "metrics_evaluation": {
+        "color_config": {
+            "low": {
+                "lt": 0
+            },
+            "medium": {
+                "lt": 10,
+                "gt": 0
+            }
+        },
+        "classes_to_display": [
+            "civil-plane",
+            "fighter-plane",
+            "transport-plane"
+        ],
+        "stop_logic": {
+            "stop_threshold": 0.3,
+            "metric": "mAP50-95"
+        }
+    }
+}

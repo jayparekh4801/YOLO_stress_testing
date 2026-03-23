@@ -1,0 +1,300 @@
+[general]
+random_seed = 1201
+runs_folder_loc = "runs/obb"
+bbox_format = "xyxyxyxy"  # Options: "xyxyxyxy" (oriented bounding boxes), "xywh" (center + size), "xyxy" (top-left + bottom-right)
+img_extension = [
+    ".bmp",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".tif",
+    ".tiff",
+    ".webp",
+]
+experiment_name = "9010kfold_0"
+
+# [attacks.patch_attack] - DEPRECATED: Use patch_attack_object or patch_attack_part instead
+# Legacy patch attack configuration is no longer supported.
+# Migrate to the new dual patch attack system below.
+
+[attacks.patch_attack_object]
+enabled = false
+scaling_factors = [
+    0.1,
+    0.2,
+    0.5,
+    0.9,
+]
+output_dir = "adv_images"
+multithread = 16
+
+[[attacks.patch_attack_object.config_by_class]]
+class_id = 0
+configs = [
+    "center",
+]
+selection_rate = 0.8
+
+[[attacks.patch_attack_object.config_by_class]]
+class_id = 1
+configs = [
+    "center",
+    "corners",
+]
+selection_rate = 0.6
+
+[[attacks.patch_attack_object.config_by_class]]
+class_id = 2
+configs = [
+    "corners",
+]
+selection_rate = 1.0
+
+[attacks.patch_attack_part]
+enabled = false
+scaling_factors = [
+    0.1,
+    0.2,
+    0.5,
+    0.9,
+]
+output_dir = "adv_images"
+multithread = 16
+overlap_threshold = 0.75
+ignore_classes = [
+    3,
+    4,
+    5,
+    12,
+    13,
+    14,
+]
+
+[[attacks.patch_attack_part.config_by_class]]
+class_id = 0
+configs = [
+    "center",
+    "corners",
+]
+selection_rate = 0.3
+
+[[attacks.patch_attack_part.config_by_class]]
+class_id = 1
+configs = [
+    "center",
+]
+selection_rate = 0.5
+
+[[attacks.patch_attack_part.config_by_class]]
+class_id = 2
+configs = [
+    "corners",
+    "midpoints",
+]
+selection_rate = 0.4
+
+[attacks.camo_attack]
+enabled = true
+sam_checkpoint = "models/sam_vit_h_4b8939.pth"
+sam_model_type = "vit_h"
+device = "cuda"
+output_dir = "adv_images"
+multithread = 4
+ignore_classes = [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+]
+
+[[attacks.camo_attack.config_by_class]]
+class_id = 0
+attack_type = "patch"
+patch_size = 16
+color = [
+    128,
+    128,
+    128,
+]
+gamma_value = 0.5
+selection_rate = 1.0
+
+[[attacks.camo_attack.config_by_class]]
+class_id = 1
+attack_type = "patch"
+patch_size = 16
+color = [
+    128,
+    128,
+    128,
+]
+gamma_value = 0.5
+selection_rate = 1.0
+
+[[attacks.camo_attack.config_by_class]]
+class_id = 2
+attack_type = "patch"
+patch_size = 16
+color = [
+    128,
+    128,
+    128,
+]
+gamma_value = 0.5
+selection_rate = 1.0
+
+[attacks.camo_attack.opacity_levels]
+levels = [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+]
+
+[attacks.camo_attack.overlap_thresholds]
+thresholds = [
+    0.6,
+    0.7,
+    0.8,
+]
+
+[attacks.noise_attack]
+enabled = false
+noise_type = "gaussian"  # One of: gaussian, saltpepper, poisson, speckle, localvar
+noise_levels = [0.1, 0.3]
+output_dir = "adv_images"
+multithread = 16
+
+[attacks.resolution_attack]
+enabled = false
+scale_factors = [0.3, 0.5]
+output_dir = "adv_images"
+multithread = 16
+
+[classes.xai_classes]
+0 = "Warship"
+1 = "Merchant"
+2 = "Warship_destroyer"
+3 = "Warship_ac_carrier"
+4 = "Warship_ac_lha"
+5 = "Merchant_containership"
+6 = "Merchant_cargoship"
+7 = "Merchant_subclass_1"
+8 = "Merchant_barge"
+9 = "Merchant_watercraft"
+10 = "Warship_Japanese"
+11 = "Warship_submarine"
+12 = "Warship_unknown"
+13 = "Merchant_unknown"
+14 = "Other_yacht_motorboat"
+15 = "container"
+16 = "cargo"
+17 = "crane"
+18 = "merchant_helo"
+19 = "merchant_control"
+20 = "merchant_vertrep"
+21 = "helopad"
+22 = "warship_control"
+23 = "lha_control"
+24 = "vertrep"
+25 = "gun"
+26 = "launcher"
+27 = "ac_control"
+28 = "ac_runway"
+29 = "ac_launchpad"
+30 = "lha_helopad"
+31 = "ac_plan"
+
+[classes.nonxai_classes]
+0 = "Warship"
+1 = "Merchant"
+2 = "Warship_destroyer"
+3 = "Warship_ac_carrier"
+4 = "Warship_ac_lha"
+5 = "Merchant_containership"
+6 = "Merchant_cargoship"
+7 = "Merchant_subclass_1"
+8 = "Merchant_barge"
+9 = "Merchant_watercraft"
+10 = "Warship_Japanese"
+11 = "Warship_submarine"
+12 = "Warship_unknown"
+13 = "Merchant_unknown"
+14 = "Other_yacht_motorboat"
+
+[classes.classes_to_display]
+classes = [
+    "Warship",
+    "Merchant",
+    "Warship_destroyer",
+    "Warship_ac_carrier",
+    "Warship_ac_lha",
+    "Merchant_containership",
+    "Merchant_cargoship",
+    "Merchant_subclass_1",
+    "Merchant_barge",
+    "Merchant_watercraft",
+    "Warship_Japanese",
+    "Warship_submarine",
+    "Warship_unknown",
+    "Merchant_unknown",
+    "Other_yacht_motorboat",
+]
+
+[postprocessing.parts_associations.7]
+classes = [
+    22,
+]
+
+[postprocessing.parts_associations.12]
+classes = [
+    31,
+    32,
+]
+
+[postprocessing.parts_associations.14]
+classes = [
+    33,
+    34,
+]
+
+[models.prediction]
+xai_conf_thresh = 0.1
+nonxai_conf_thresh = 0.1
+image_size = 1280
+batch_size = 4
+
+[[models.xai_models]]
+model_path = "/mnt/c/kedar/ships_dataset/models/model-xai-fold-1/weights/best.pt"
+label_file = "/mnt/c/kedar/ships_dataset/labels/xai_fold1_test"
+image_dir = "/mnt/c/kedar/ships_dataset/images/fold_1_test"
+
+[[models.nonxai_models]]
+model_path = "/mnt/c/kedar/ships_dataset/models/model-nonxai-fold-1/weights/best.pt"
+label_file = "/mnt/c/kedar/ships_dataset/labels/nonxai_fold1_test"
+image_dir = "/mnt/c/kedar/ships_dataset/images/fold_1_test"
+
+[metrics.visualization.color_config.low]
+lt = 0
+
+[metrics.visualization.color_config.medium]
+lt = 10
+gt = 0
+
+[metrics.termination]
+stop_threshold = 0.5
+target_metric = "mAP50"

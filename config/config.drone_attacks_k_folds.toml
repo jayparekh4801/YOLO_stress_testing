@@ -1,0 +1,282 @@
+[general]
+random_seed = 1201
+runs_folder_loc = "/scratch/jparekh4/drone_detection_synthetic_org_1/adversial_attacks"
+bbox_format = "xyxyxyxy"  # Options: "xyxyxyxy" (oriented bounding boxes), "xywh" (center + size), "xyxy" (top-left + bottom-right)
+img_extension = [".bmp", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"]
+experiment_name = "drone_attacks_patch_camo_noise_resolution_attack_xai_0.01_non_xai_0.1_k_fold_revision_2"
+
+# [attacks.patch_attack] - DEPRECATED: Use patch_attack_object or patch_attack_part instead
+# Legacy patch attack configuration is no longer supported.
+# Migrate to the new dual patch attack system below.
+
+[attacks.patch_attack_object]
+enabled = true
+scaling_factors = [0.2, 0.3, 0.7, 1, 1.25]
+output_dir = "adv_images"
+multithread = 16
+
+[[attacks.patch_attack_object.config_by_class]]
+class_id = 1
+configs = ["center"]
+selection_rate = 1.0
+
+[[attacks.patch_attack_object.config_by_class]]
+class_id = 2
+configs = ["corners"]
+selection_rate = 1.0
+
+[[attacks.patch_attack_object.config_by_class]]
+class_id = 3
+configs = ["center"]
+selection_rate = 1.0
+
+
+[attacks.patch_attack_part]
+enabled = false
+# scaling_factors = [0.0, 0.1, 0.2, 0.5, 0.9, 1.0]
+scaling_factors = [0.5]
+output_dir = "adv_images"
+multithread = 16
+overlap_threshold = 0.75
+ignore_classes = []
+
+[[attacks.patch_attack_part.config_by_class]]
+class_id = 0
+configs = ["center"]
+selection_rate = 0.3
+
+[[attacks.patch_attack_part.config_by_class]]
+class_id = 1
+configs = ["center"]
+selection_rate = 0.5
+
+[[attacks.patch_attack_part.config_by_class]]
+class_id = 2
+configs = ["center"]
+selection_rate = 0.4
+
+[[attacks.patch_attack_part.config_by_class]]
+class_id = 3
+configs = ["center"]
+selection_rate = 0.4
+
+[attacks.camo_attack]
+enabled = true
+sam_checkpoint = "/scratch/jparekh4/drone_detection_synthetic_org_1/drone_attacks/sam_vit_h_4b8939.pth"
+sam_model_type = "vit_h"
+device = "cuda"
+output_dir = "adv_images"
+multithread = 4
+ignore_classes = []
+
+[[attacks.camo_attack.config_by_class]]
+class_id = 0
+attack_type = "patch"
+patch_size = 8
+color = [128, 128, 128]
+gamma_value = 0.5
+selection_rate = 1.0
+
+[attacks.camo_attack.opacity_levels]
+levels = [0.2, 0.4, 0.6, 0.8, 1.0]
+
+[attacks.camo_attack.overlap_thresholds]
+thresholds = [0.6, 0.7, 0.8]
+
+[attacks.noise_attack]
+enabled = true
+targeted_attack = true
+noise_type = "saltpepper"
+noise_levels = [0.2, 0.3, 0.4, 0.6, 0.8]
+output_dir = "adv_images"
+multithread = 16
+
+[attacks.resolution_attack]
+enabled = true
+scale_factors = [0.1, 0.2, 0.3, 0.4, 0.5]
+output_dir = "adv_images"
+multithread = 16
+
+[classes.xai_classes]
+0 = "drone"
+1 = "drone_body"
+2 = "drone_landing_gear"
+3 = "drone_motor"
+
+[classes.nonxai_classes]
+0 = "drone"
+
+[classes.classes_to_display]
+classes = [
+    "drone"
+]
+
+[postprocessing.hierarchical_classes.0]
+classes = [1, 2, 3]
+
+[models.prediction]
+xai_conf_thresh = 0.01
+nonxai_conf_thresh = 0.1
+image_size = 640
+batch_size = 4
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-xai-fold1/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-xai-fold1/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-xai-fold1/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-xai-fold2/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-xai-fold2/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-xai-fold2/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-xai-fold3/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-xai-fold3/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-xai-fold3/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-xai-fold4/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-xai-fold4/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-xai-fold4/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-xai-fold5/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-xai-fold5/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.xai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-xai-fold5/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-non-xai-fold1/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-non-xai-fold1/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-non-xai-fold1/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-non-xai-fold2/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-non-xai-fold2/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-non-xai-fold2/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-non-xai-fold3/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-non-xai-fold3/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-non-xai-fold3/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-non-xai-fold4/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-non-xai-fold4/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-non-xai-fold4/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11l-obb-non-xai-fold5/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11m-obb-non-xai-fold5/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[[models.nonxai_models]]
+model_path = "/scratch/jparekh4/drone_detection_synthetic_org_1/k_cross_validation_scripts/runs/obb/yolo11n-obb-non-xai-fold5/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/ai_drone_images_test_dataset/images"
+
+[metrics.visualization.color_config.low]
+lt = 0
+
+[metrics.visualization.color_config.medium]
+lt = 10
+gt = 0
+
+[metrics.termination]
+stop_threshold = 0.5
+target_metric = "mAP50" 
