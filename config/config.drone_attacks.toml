@@ -3,7 +3,7 @@ random_seed = 1201
 runs_folder_loc = "/scratch/jparekh4/drone_detection_synthetic_org_1/adversial_attacks"
 bbox_format = "xyxyxyxy"  # Options: "xyxyxyxy" (oriented bounding boxes), "xywh" (center + size), "xyxy" (top-left + bottom-right)
 img_extension = [".bmp", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"]
-experiment_name = "drone_attacks_natural_images_test_dataset_xai_0.01_non_xai_0.1"
+experiment_name = "drone_attacks_on_large_medium_drones_penalty_1117_adversarial_subset_correct_calculations"
 
 # [attacks.patch_attack] - DEPRECATED: Use patch_attack_object or patch_attack_part instead
 # Legacy patch attack configuration is no longer supported.
@@ -121,14 +121,14 @@ image_size = 640
 batch_size = 4
 
 [[models.xai_models]]
-model_path = "/home/jparekh4/drone_detection_synthetic_org_1/runs/obb/yolo26l-obb-xai-model-natural-images-all-parts/weights/best.pt"
-label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/natural_images_test_dataset/xai_labels"
-image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/natural_images_test_dataset/images"
+model_path = "/home/jparekh4/drone_detection_synthetic_org_1/runs/obb/custom_penalty_7111_adverasarial_images_realsense_data_xai/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/large_medium_natural_drone_subset/xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/large_medium_natural_drone_subset/images"
 
 [[models.nonxai_models]]
-model_path = "/home/jparekh4/drone_detection_synthetic_org_1/runs/obb/yolo26l-obb-non-xai-model-natural-images-all-parts/weights/best.pt"
-label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/natural_images_test_dataset/non_xai_labels"
-image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/natural_images_test_dataset/images"
+model_path = "/home/jparekh4/drone_detection_synthetic_org_1/runs/obb/adverasarial_images_realsense_data_non_xai/weights/best.pt"
+label_file = "/scratch/jparekh4/drone_detection_synthetic_org_1/large_medium_natural_drone_subset/non_xai_labels"
+image_dir = "/scratch/jparekh4/drone_detection_synthetic_org_1/large_medium_natural_drone_subset/images"
 
 [metrics.visualization.color_config.low]
 lt = 0
